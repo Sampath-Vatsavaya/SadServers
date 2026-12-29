@@ -21,3 +21,41 @@ Test: The SHA1 checksum of the IP address sha1sum /home/admin/highestip.txt is 6
 The "Check My Solution" button runs the script /home/admin/agent/check.sh, which you can see and execute.
 
 Time to Solve: 15 minutes.
+
+
+Solution:
+
+awk '{print $1}' /home/admin/access.log | sort | uniq -c | sort -nr | head -1
+
+Objective: Find the IP address that appears most frequently in the access log.
+1. awk '{print $1}' /home/admin/access.log
+Extracts the first column from every line.
+
+By default, awk considers whitespace (spaces and tabs) as column separators.
+
+2. | sort
+The pipe (|) passes the output of one command as input to the next command.
+
+sort sorts the IP addresses alphabetically.
+
+Why do we need sorting here?
+
+Because uniq only identifies consecutive duplicate lines.
+3. uniq -c
+Counts consecutive duplicate lines.
+
+- uniq → Removes consecutive duplicates.
+- uniq -c → Counts consecutive duplicates and displays their frequencies.
+4. sort -nr
+Sorts the results based on their occurrence count.
+
+Options:
+Option	Meaning
+-n	Numerical sorting
+-r	Reverse order (descending)
+
+Notice that it sorts based on the numeric count, not the IP address.
+5. head -1
+Displays only the first line.
+
+Since the previous command sorted the results in descending order, the first line represents the IP with the highest request count.
