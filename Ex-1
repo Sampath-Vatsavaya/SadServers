@@ -1,0 +1,31 @@
+Scenario: "Saint John": what is writing to this log file?
+
+Level: Easy
+
+Description: A developer created a testing program that is continuously writing to a log file /var/log/bad.log and filling up disk. You can check for example with tail -f /var/log/bad.log.
+This program is no longer needed. Find it and terminate it. Do not delete the log file.
+
+Test: The log file size doesn't change (within a time interval bigger than the rate of change of the log file).
+
+The "Check My Solution" button runs the script /home/admin/agent/check.sh, which you can see and execute.
+
+Time to Solve: 10 minutes.
+
+OS: Debian 11
+
+Root (sudo) Access: Yes
+
+Solution:
+
+Get Processes : 
+
+Get Process that is right
+admin@ip-10-1-13-233:~$ ps -ef | grep badlog.py
+admin        593       1  0 19:23 ?        00:00:00 /usr/bin/python3 /home/admin/badlog.py
+admin        688     671  0 19:25 pts/1    00:00:00 grep badlog.py
+
+admin@ip-10-1-13-233:~$ kill -9 593
+
+One more way:
+
+lsof /path/to/application.log gives the process id that is writing into this file
